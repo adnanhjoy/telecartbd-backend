@@ -9,15 +9,15 @@ const userCreateService = async ( payload:IUser) => {
     const isExist = await User.findOne({email});
     const hashPassword = await bcrypt.hash(password, 10)
 
-    const user = {...payload, password:hashPassword};
-
-    await User.create(user);
+    // the role is never taken from a signup request
+    const user = {...payload, role: 'user' as const, password:hashPassword};
 
     let token;
 
     if(isExist){
         throw new Error('User already exist')
     }else{
+     await User.create(user);
      token = jwt.sign({
             name: user?.name,
             email: user?.email
@@ -30,13 +30,13 @@ const userCreateService = async ( payload:IUser) => {
 
 
 const getAllUserService = async () => {
-    const data = await User.find();
+    const data = await User.find().select('-password');
     return data
 }
 
 
 const getSingleUserService = async (email:string) => {
-    const data = await User.findOne({email});
+    const data = await User.findOne({email}).select('-password');
     return data
 }
 
