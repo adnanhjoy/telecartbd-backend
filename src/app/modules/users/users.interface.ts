@@ -4,4 +4,5 @@ export type IUser = {
     password: string
     image: string
     dob: string
+    role?: 'user' | 'admin'
 }

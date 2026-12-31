@@ -9,7 +9,8 @@ const userCreateService = async ( payload:IUser) => {
     const isExist = await User.findOne({email});
     const hashPassword = await bcrypt.hash(password, 10)
 
-    const user = {...payload, password:hashPassword};
+    // the role is never taken from a signup request
+    const user = {...payload, role: 'user' as const, password:hashPassword};
 
     let token;
 
